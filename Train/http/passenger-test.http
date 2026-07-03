@@ -1,0 +1,10 @@
+POST http://localhost:8000/member/passenger/save
+Content-Type: application/json
+token: {{token}}
+
+{
+  "memberId": "2",
+  "name": "张三",
+  "idCard": "88888888888888888",
+  "type": "1"
+}

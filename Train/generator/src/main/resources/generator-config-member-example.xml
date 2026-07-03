@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE generatorConfiguration
+        PUBLIC "-//mybatis.org//DTD MyBatis Generator Configuration 1.0//EN"
+        "http://mybatis.org/dtd/mybatis-generator-config_1_0.dtd">
+
+<generatorConfiguration>
+    <context id="Mysql" targetRuntime="MyBatis3" defaultModelType="flat">
+        <property name="autoDelimitKeywords" value="true"/>
+        <property name="beginningDelimiter" value="`"/>
+        <property name="endingDelimiter" value="`"/>
+
+        <plugin type="org.mybatis.generator.plugins.UnmergeableXmlMappersPlugin" />
+        <plugin type="org.mybatis.generator.plugins.ToStringPlugin"/>
+
+        <commentGenerator>
+            <property name="suppressAllComments" value="true"/>
+        </commentGenerator>
+
+        <jdbcConnection driverClass="com.mysql.jdbc.Driver"
+                        connectionURL="jdbc:mysql://127.0.0.1:3306/train_member?serverTimezone=Asia/Shanghai"
+                        userId="your_username"
+                        password="your_password">
+        </jdbcConnection>
+
+        <javaModelGenerator targetProject="..\train_member\src\main\java"
+                            targetPackage="com.jiawa.train.member.domain"/>
+
+        <sqlMapGenerator targetProject="..\train_member\src\main\resources"
+                         targetPackage="mapper"/>
+
+        <javaClientGenerator targetProject="..\train_member\src\main\java"
+                             targetPackage="com.jiawa.train.member.mapper"
+                             type="XMLMAPPER"/>
+
+        <table tableName="ticket" domainObjectName="Ticket"/>
+    </context>
+</generatorConfiguration>

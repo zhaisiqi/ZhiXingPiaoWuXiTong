@@ -1,0 +1,115 @@
+#version: '3.8'
+#
+#services:
+#  # ----------------------
+#  # 注册中心 Nacos
+#  # ----------------------
+#  nacos:
+#    image: nacos/nacos-server:v2.1.0-slim
+#    container_name: nacos
+#    environment:
+#      - MODE=standalone
+#      - PREFER_HOST_MODE=hostname
+#    ports:
+#      - "8848:8848"
+#      - "9848:9848"
+#    networks:
+#      - train-network
+#    restart: unless-stopped
+#
+#  # ----------------------
+#  # 缓存服务 Redis
+#  # ----------------------
+#  redis:
+#    image: redis:6.2.7
+#    container_name: redis
+#    ports:
+#      - "6379:6379"
+#    command: redis-server --requirepass ${TRAIN_REDIS_PASSWORD:-change_me} --appendonly yes
+#    networks:
+#      - train-network
+#    restart: unless-stopped
+#
+#  # ----------------------
+#  # Gateway 服务（8000）
+#  # ----------------------
+#  gateway:
+#    image: crpi-1ndeqdsc5hnk96zc.cn-hangzhou.personal.cr.aliyuncs.com/backed/gateway:latest
+#    container_name: gateway
+#    ports:
+#      - "8000:8000"
+#    environment:
+#      - SPRING_PROFILES_ACTIVE=dev
+#      - SPRING_CLOUD_NACOS_DISCOVERY_SERVER-ADDR=nacos:8848
+#      - SPRING_REDIS_HOST=redis
+#      - SPRING_REDIS_PORT=6379
+#    depends_on:
+#      - nacos
+#      - redis
+#    networks:
+#      - train-network
+#    restart: unless-stopped
+#
+#  # ----------------------
+#  # Train Member 服务
+#  # ----------------------
+#  train_member:
+#    image: crpi-1ndeqdsc5hnk96zc.cn-hangzhou.personal.cr.aliyuncs.com/backed/train_member:latest
+#    container_name: train_member
+#    ports:
+#      - "8001:8001"
+#    environment:
+#      - SPRING_PROFILES_ACTIVE=dev
+#      - SPRING_CLOUD_NACOS_DISCOVERY_SERVER-ADDR=nacos:8848
+#      - SPRING_REDIS_HOST=redis
+#      - SPRING_REDIS_PORT=6379
+#    depends_on:
+#      - nacos
+#      - redis
+#    networks:
+#      - train-network
+#    restart: unless-stopped
+#
+#  # ----------------------
+#  # Business 服务
+#  # ----------------------
+#  business:
+#    image: crpi-1ndeqdsc5hnk96zc.cn-hangzhou.personal.cr.aliyuncs.com/backed/business:latest
+#    container_name: business
+#    ports:
+#      - "8002:8002"
+#    environment:
+#      - SPRING_PROFILES_ACTIVE=dev
+#      - SPRING_CLOUD_NACOS_DISCOVERY_SERVER-ADDR=nacos:8848
+#      - SPRING_REDIS_HOST=redis
+#      - SPRING_REDIS_PORT=6379
+#    depends_on:
+#      - nacos
+#      - redis
+#    networks:
+#      - train-network
+#    restart: unless-stopped
+#
+#  # ----------------------
+#  # Batch
+#  # ----------------------
+#  batch:
+#    image: crpi-1ndeqdsc5hnk96zc.cn-hangzhou.personal.cr.aliyuncs.com/backed/batch:latest
+#    container_name: batch
+#    ports:
+#      - "8003:8003"
+#    environment:
+#      - SPRING_PROFILES_ACTIVE=dev
+#      - SPRING_CLOUD_NACOS_DISCOVERY_SERVER-ADDR=nacos:8848
+#      - SPRING_REDIS_HOST=redis
+#      - SPRING_REDIS_PORT=6379
+#    depends_on:
+#      - nacos
+#      - redis
+#    networks:
+#      - train-network
+#    restart: unless-stopped
+#
+#networks:
+#  train-network:
+#    driver: bridge

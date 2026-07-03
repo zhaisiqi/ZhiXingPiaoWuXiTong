@@ -1,0 +1,63 @@
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+log/
+# Local/private runtime config - keep real values off GitHub
+.env
+.env.*
+!.env.example
+*-local.properties
+application-local.properties
+bootstrap-local.properties
+**/src/main/resources/application.properties
+**/src/main/resources/bootstrap.properties
+!**/src/main/resources/application-example.properties
+!**/src/main/resources/bootstrap-example.properties
+**/generator/src/main/resources/generator-config-business.xml
+**/generator/src/main/resources/generator-config-member.xml
+!**/generator/src/main/resources/generator-config-business-example.xml
+!**/generator/src/main/resources/generator-config-member-example.xml
+
+# Old GitLab/Git history and local CI metadata
+.git_backup*/
+.gitlab-ci.yml
+
+# Local test artifacts that may contain tokens or private endpoints
+*.jmx
+
+# Vue projects
+node_modules/
+dist/
+.env.local
+.env.*.local

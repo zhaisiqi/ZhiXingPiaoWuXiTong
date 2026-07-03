@@ -1,0 +1,2 @@
+GET http://localhost:8000/business/kaptcha/imageCode/4ee5ea51
+Accept: application/json
