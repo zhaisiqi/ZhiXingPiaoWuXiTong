@@ -37,6 +37,8 @@ log/
 .env
 .env.*
 !.env.example
+!**/.env.example
+!**/.env.*.example
 *-local.properties
 application-local.properties
 bootstrap-local.properties
@@ -61,3 +63,8 @@ node_modules/
 dist/
 .env.local
 .env.*.local
+# Frontend logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
